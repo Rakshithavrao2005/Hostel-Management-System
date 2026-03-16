@@ -1,0 +1,90 @@
+:root{
+  --lav-100: #f3e8ff;
+  --lav-200: #eadcff;
+  --lav-300: #dec6ff;
+  --lav-500: #b89cff;
+  --lav-700: #8a5cff;
+  --accent: #6b34ff;
+  --muted: #6c757d;
+  --card-bg: #ffffff;
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Base */
+* { box-sizing: border-box; }
+body{
+  margin:0;
+  min-height:100vh;
+  background: linear-gradient(180deg, var(--lav-100), rgba(243,232,255,0.9));
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #2b2b2b;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Layout helpers */
+.container { max-width:1100px; margin:36px auto; padding:0 16px; }
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(90deg, var(--lav-700), var(--lav-500));
+  box-shadow: 0 6px 18px rgba(138,92,255,0.12);
+  border-radius: 12px;
+  padding: 0.35rem 1rem;
+}
+.navbar .navbar-brand { color: white; font-weight:600; letter-spacing:0.3px; }
+.navbar .nav-link { color: rgba(255,255,255,0.92); }
+.navbar .nav-link:hover { color: #fff; text-decoration:underline; }
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 30px rgba(138,92,255,0.06);
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 14px;
+  padding: 8px 14px;
+}
+.btn-primary {
+  background: linear-gradient(180deg, var(--lav-700), var(--lav-500));
+  border: none;
+  color: white;
+  box-shadow: 0 8px 20px rgba(138,92,255,0.12);
+}
+.btn-outline-primary {
+  color: var(--lav-700);
+  border: 1px solid rgba(136,86,255,0.2);
+  background: transparent;
+}
+.btn-success { border-radius:12px; }
+
+/* Table styling */
+.table thead th {
+  background: rgba(138,92,255,0.95);
+  color: white;
+  border: none;
+}
+.table tbody tr { background: #fff; border-radius:10px; }
+
+/* Badges / misc */
+.badge-lav { background: var(--lav-500); color: #fff; padding:6px 10px; border-radius:999px; }
+
+/* Alerts (flash) */
+.alert {
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+.alert-info { background: linear-gradient(90deg, #e8f0ff, #eef4ff); border:1px solid rgba(13,110,253,0.06); }
+.alert-success { background: linear-gradient(90deg,#ecffef,#f0fff3); border:1px solid rgba(25,135,84,0.06); }
+.alert-danger { background: linear-gradient(90deg,#fff0f0,#fff6f6); border:1px solid rgba(220,53,69,0.06); }
+
+/* small screens */
+@media (max-width: 576px) {
+  .container { padding: 0 12px; }
+  .navbar { padding: .4rem .6rem; }
+}
+

@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background:linear-gradient(90deg,var(--lav-700),var(--lav-500));">
+  <div class="container">
+    <a class="navbar-brand" href="/">🏨 Hostel Manager</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <% if (currentUser && currentUser.role === 'admin') { %>
+          <li class="nav-item"><a class="nav-link" href="/">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/fees">Fees</a></li>
+          <li class="nav-item"><a class="nav-link" href="/menu">Mess Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="/complaints">Complaints</a></li>
+          <li class="nav-item"><a class="nav-link" href="/logbook">Logbook</a></li>
+          <li class="nav-item"><a class="nav-link" href="/notices">Notices</a></li>
+        <% } else if (currentUser && currentUser.role === 'student') { %>
+          <li class="nav-item"><a class="nav-link" href="/student/dashboard">My Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/menu">Mess Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="/complaints/add">Add Complaint</a></li>
+          <li class="nav-item"><a class="nav-link" href="/notices">Notices</a></li>
+          <li class="nav-item"><a class="nav-link" href="/fees">Fees</a></li>
+        <% } %>
+
+        <% if (currentUser) { %>
+          <li class="nav-item ms-3">
+            <span class="badge bg-light text-dark">👤 <%= currentUser.username %></span>
+          </li>
+          <li class="nav-item ms-2">
+            <a class="nav-link text-warning" href="/logout">Logout</a>
+          </li>
+        <% } else { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/login">Login</a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

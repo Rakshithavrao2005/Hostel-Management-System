@@ -1,0 +1,17 @@
+<h2>Add Notice
+    <!-- Google font (optional) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- your lavender stylesheet -->
+<link rel="stylesheet" href="/public/css/style.css">
+
+</h2>
+<form method="POST" action="/notices/add">
+  <input name="title" class="form-control" placeholder="Title" required><br>
+  <textarea name="body" class="form-control" placeholder="Notice details" required></textarea><br>
+  <label>Start Date</label>
+  <input type="date" name="startDate" class="form-control" required><br>
+  <label>End Date</label>
+  <input type="date" name="endDate" class="form-control" required><br>
+  <button class="btn btn-primary">Create Notice</button>
+</form>

@@ -1,0 +1,40 @@
+<% layout('layout') -%>
+<% title = 'Room ' + roomNumber %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Room <%= roomNumber %></h3>
+  <a class="btn btn-secondary" href="/">Back</a>
+</div>
+
+<div class="card p-3 mb-3">
+  <strong>Slots Left:</strong> <%= remaining %>
+</div>
+
+<% if (currentUser && currentUser.role === 'admin') { %>
+  <div class="card">
+    <div class="card-body table-responsive">
+      <table class="table text-center">
+        <thead><tr><th>Name</th><th>Age</th><th>Date</th><th>Action</th></tr></thead>
+        <tbody>
+          <% if (students.length) { %>
+            <% students.forEach(s=>{ %>
+              <tr>
+                <td><%= s.name %></td>
+                <td><%= s.age %></td>
+                <td><%= new Date(s.dateAdded).toLocaleDateString('en-GB') %></td>
+                <td><a class="btn btn-sm btn-outline-danger" href="/delete/<%= s._id %>">Remove</a></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="4">No students in this room</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } else { %>
+  <div class="alert alert-info">
+    Only admins can view the list of students in this room.
+  </div>
+<% } %>
+

@@ -1,0 +1,17 @@
+<h2>Notice Board
+    <!-- Google font (optional) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- your lavender stylesheet -->
+<link rel="stylesheet" href="/public/css/style.css">
+
+</h2>
+<ul class="list-group">
+<% notices.forEach(n => { %>
+  <li class="list-group-item">
+    <strong><%= n.title %></strong><br>
+    <%= n.body %><br>
+    <small>Valid: <%= n.startDate.toDateString() %> - <%= n.endDate.toDateString() %></small>
+  </li>
+<% }) %>
+</ul>

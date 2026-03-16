@@ -1,0 +1,55 @@
+<% layout('layout') -%>
+<% title = 'Admin Dashboard' %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="text-primary">Admin Dashboard</h2>
+  <a href="/menu" class="btn btn-outline-secondary">Mess Menu</a>
+</div>
+
+<div class="row mb-3">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Total Students</h6>
+      <h3><%= total %></h3>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <form action="/search" method="GET" class="d-flex">
+      <input name="q" class="form-control me-2" placeholder="Search by name or room" value="<%= query || '' %>"/>
+      <button class="btn btn-primary">Search</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body table-responsive">
+    <table class="table text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>Name</th><th>Age</th><th>Room</th><th>Hostel Fee</th><th>Mess Fee</th><th>Date</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (students.length) { %>
+          <% students.forEach(s => { %>
+            <tr>
+              <td><%= s.name %></td>
+              <td><%= s.age %></td>
+              <td><a href="/room/<%= encodeURIComponent(s.roomNumber) %>"><%= s.roomNumber %></a></td>
+              <td>₹<%= s.hostelFee %></td>
+              <td>₹<%= s.messFee %></td>
+              <td><%= new Date(s.dateAdded).toLocaleDateString('en-GB') %></td>
+              <td>
+                <a class="btn btn-sm btn-outline-primary" href="/edit/<%= s._id %>">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" href="/delete/<%= s._id %>">Delete</a>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="7">No students found</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+

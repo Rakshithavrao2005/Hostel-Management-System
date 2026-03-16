@@ -1,0 +1,26 @@
+<h2>Your Logbook
+    <!-- Google font (optional) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- your lavender stylesheet -->
+<link rel="stylesheet" href="/public/css/style.css">
+
+</h2>
+<a href="/logbook/out" class="btn btn-primary">Log Out Request</a>
+<table class="table table-bordered mt-3">
+<tr><th>Reason</th><th>Out At</th><th>In At</th><th>Status</th></tr>
+<% logs.forEach(l => { %>
+<tr>
+<td><%= l.reason %></td>
+<td><%= l.outAt.toLocaleString() %></td>
+<td><%= l.inAt ? l.inAt.toLocaleString() : '-' %></td>
+<td>
+  <% if (l.status === "Out") { %>
+    <a href="/logbook/in/<%= l._id %>" class="btn btn-success btn-sm">Mark Returned</a>
+  <% } else { %>
+    Returned
+  <% } %>
+</td>
+</tr>
+<% }) %>
+</table>

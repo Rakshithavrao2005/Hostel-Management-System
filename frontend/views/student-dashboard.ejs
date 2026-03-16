@@ -1,0 +1,23 @@
+<% layout('layout') -%>
+<% title = 'My Dashboard' %>
+
+<h2 class="mb-3 text-primary">My Dashboard</h2>
+
+<div class="card p-3 mb-3">
+  <h5>My Info</h5>
+  <!-- server should pass `student` object for logged-in student -->
+  <% if (typeof student !== 'undefined' && student) { %>
+    <p><strong>Name:</strong> <%= student.name %></p>
+    <p><strong>Room:</strong> <%= student.roomNumber %></p>
+    <p><strong>Hostel Fee:</strong> ₹<%= student.hostelFee %> (Paid: ₹<%= student.hostelFeePaid || 0 %>)</p>
+    <p><strong>Mess Fee:</strong> ₹<%= student.messFee %> (Paid: ₹<%= student.messFeePaid || 0 %>)</p>
+  <% } else { %>
+    <p class="text-muted">No student record linked to your account. Ask admin to link your student record.</p>
+  <% } %>
+</div>
+
+<div class="d-flex gap-2">
+  <a class="btn btn-primary" href="/complaints/add">Add Complaint</a>
+  <a class="btn btn-outline-secondary" href="/notices">Notices</a>
+  <a class="btn btn-outline-secondary" href="/menu">Mess Menu</a>
+</div>
